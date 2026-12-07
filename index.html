@@ -78,7 +78,6 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
 
 <div class="done" id="done">
  <div class="ck">✓</div>
- <h2>受付しました</h2>
  <div class="info"><div id="d1"></div><div id="d2"></div><div id="d3"></div></div>
  <div class="clock" id="clock"></div>
  <div class="msg">この画面をスタッフにお見せください</div>
@@ -110,7 +109,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
         $('d1').textContent = r.store;
         $('d2').innerHTML = '';
         const b = document.createElement('b'); b.textContent = '3個餃子 ' + r.ninzu + '名分'; $('d2').appendChild(b);
-        $('d3').textContent = r.time + '　受付番号 ' + r.no;
+        $('d3').textContent = r.time + '　受領番号 ' + r.code;
         $('done').classList.add('on');
         const tick = () => { const d = new Date(); $('clock').textContent = '現在 ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
         tick(); setInterval(tick, 1000);
