@@ -44,6 +44,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
 .done .info b{color:#8e1f2b;font-size:26px}
 .done .clock{margin-top:14px;font-size:16px;color:#f6d78a;font-weight:700}
 .done .msg{margin-top:12px;font-size:16px}
+.done .cl{margin-top:22px;background:transparent;color:#fbf3e2;border:2px solid #fbf3e2;border-radius:12px;padding:10px 22px;font-size:16px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.done .ck{animation:none}}
 </style></head><body>
 <header><h1>カラオケ従業員の皆さま限定<br>3個餃子 無料券（12月限定）</h1><p>2026年12月31日（木）まで</p></header>
@@ -57,7 +58,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
  <div class="sg"><button type="button" class="sb" data-s="新橋店">新橋店</button><button type="button" class="sb" data-s="青山店">青山店</button><button type="button" class="sb" data-s="新宿西口店">新宿西口店</button><button type="button" class="sb" data-s="丸の内オアゾ店">丸の内オアゾ店</button><button type="button" class="sb" data-s="晴海店">晴海店</button><button type="button" class="sb" data-s="聖蹟桜ヶ丘店">聖蹟桜ヶ丘店</button><button type="button" class="sb" data-s="久里浜店">久里浜店</button><button type="button" class="sb" data-s="プレナ幕張店">プレナ幕張店</button></div>
  <label for="ninzu">ご利用の人数（麺類をご注文の方）</label>
  <div class="num"><button type="button" id="minus" aria-label="1名減らす">−</button><input id="ninzu" type="number" inputmode="numeric" min="1" max="30" value="1"><button type="button" id="plus" aria-label="1名増やす">＋</button></div>
- <div class="hint">1グループ何名様でもご利用いただけます</div>
+ <div class="hint">1グループ何名様でも、期間中何回でもご利用いただけます</div>
  <button class="go" id="go" type="button">利用する</button>
  <div class="err" id="err"></div>
 </div>
@@ -81,6 +82,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
  <div class="info"><div id="d1"></div><div id="d2"></div><div id="d3"></div></div>
  <div class="clock" id="clock"></div>
  <div class="msg">この画面をスタッフにお見せください</div>
+ <button class="cl" id="close" type="button">閉じる（次回もここから使えます）</button>
 </div>
 
 <script>
@@ -88,7 +90,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
   const $ = id => document.getElementById(id);
   let dev = '';
   try { dev = localStorage.getItem('nk_dev') || ''; if (!dev) { dev = Math.random().toString(36).slice(2, 12); localStorage.setItem('nk_dev', dev); } } catch (e) {}
-  let store = '';
+  let store = '', timer = 0;
   document.querySelectorAll('.sb').forEach(b => b.onclick = () => { store = b.dataset.s; document.querySelectorAll('.sb').forEach(x => x.classList.toggle('on', x === b)); $('err').textContent = ''; });
   const nz = () => parseInt($('ninzu').value, 10);
   $('minus').onclick = () => { $('ninzu').value = Math.max(1, (nz() || 1) - 1); };
@@ -102,6 +104,12 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
     $('ov').classList.add('on');
   };
   $('back').onclick = () => $('ov').classList.remove('on');
+  $('close').onclick = () => {
+    clearInterval(timer); $('done').classList.remove('on');
+    $('yes').disabled = false; $('yes').textContent = '利用する';
+    store = ''; document.querySelectorAll('.sb').forEach(x => x.classList.remove('on')); $('ninzu').value = 1;
+    window.scrollTo(0, 0);
+  };
   $('yes').onclick = () => {
     $('yes').disabled = true; $('yes').textContent = '送信中…';
     const done = r => {
@@ -112,7 +120,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
         $('d3').textContent = r.time + '　受領番号 ' + r.code;
         $('done').classList.add('on');
         const tick = () => { const d = new Date(); $('clock').textContent = '現在 ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
-        tick(); setInterval(tick, 1000);
+        tick(); clearInterval(timer); timer = setInterval(tick, 1000);
       };
     const fail = e => {
         $('ov').classList.remove('on');
