@@ -20,6 +20,11 @@ label{display:block;font-weight:900;margin:12px 0 6px}
 .go{display:block;width:100%;margin-top:18px;padding:16px;border:none;border-radius:14px;background:#8e1f2b;color:#fff;font-size:22px;font-weight:900;letter-spacing:2px}
 .go:disabled{opacity:.5}
 .err{color:#b3261e;font-weight:700;margin-top:10px;text-align:center}
+.ended{display:none;margin-top:18px;background:#fff;border:3px solid #8e1f2b;border-radius:16px;padding:28px 16px;text-align:center}
+.ended b{display:block;color:#8e1f2b;font-size:22px;margin-bottom:8px}
+.ended p{margin:0;font-size:15px;color:#6b5a4e;line-height:1.7}
+body.over #live{display:none}
+body.over .ended{display:block}
 .save{margin-top:18px;background:#fff8ea;border:2px dashed #e9a21b;border-radius:12px;padding:10px 14px;font-size:14px}
 h3{margin:26px 0 4px;font-size:19px;color:#8e1f2b;text-align:center}
 .sub{margin:0 0 12px;text-align:center;font-size:14px;color:#6b5a4e}
@@ -49,6 +54,8 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
 </style></head><body>
 <header><h1>カラオケ従業員の皆さま限定<br>3個餃子 無料券（12月限定）</h1><p>2026年12月31日（木）まで</p></header>
 <main>
+<div class="ended" id="ended"><b>この券のご利用期間は終了しました</b><p>2026年12月31日（木）をもって終了しました。<br>ご利用ありがとうございました。</p></div>
+<div id="live">
 <div class="card"><img src="https://lh3.googleusercontent.com/d/13XWlaGfvKq-FCdbXFt5IWumYsiKdIib3=w1080" alt="12月限定 3個餃子無料券"></div>
 
 <div class="use">
@@ -65,6 +72,7 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
 
 <div class="save">券の画像を保存したいときは、画像を<b>長押し</b>して「写真に保存」（Androidは「画像をダウンロード」）を選んでください。</div>
 
+</div>
 <h3>ご利用いただける店舗</h3>
 <p class="sub">店名を押すと、Googleマップで場所が開きます</p>
 <a class="st" href="https://maps.google.com/?cid=6348073692085770611" target="_blank" rel="noopener"><div><div class="n">新橋店</div><div class="d">新橋駅／ウィング新橋 地下名店街</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=1636613073561952944" target="_blank" rel="noopener"><div><div class="n">青山店</div><div class="d">青山一丁目駅／新青山ビル B1名店街</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=6448219051206182425" target="_blank" rel="noopener"><div><div class="n">新宿西口店</div><div class="d">新宿駅／新宿エルタワー B2 エルプラザ</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=17988852979447358353" target="_blank" rel="noopener"><div><div class="n">丸の内オアゾ店</div><div class="d">東京駅／丸の内オアゾ B1</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=11572017781633354629" target="_blank" rel="noopener"><div><div class="n">晴海店</div><div class="d">勝どき駅／晴海トリトンスクエア</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=12943145839676039138" target="_blank" rel="noopener"><div><div class="n">聖蹟桜ヶ丘店</div><div class="d">聖蹟桜ヶ丘駅／京王聖蹟桜ヶ丘SC C館 2F</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=17584414380972072541" target="_blank" rel="noopener"><div><div class="n">久里浜店</div><div class="d">京急久里浜駅／ウィング久里浜 5F</div></div><span class="m">地図</span></a><a class="st" href="https://maps.google.com/?cid=4488676132671388311" target="_blank" rel="noopener"><div><div class="n">プレナ幕張店</div><div class="d">海浜幕張駅／プレナ幕張 2F</div></div><span class="m">地図</span></a>
@@ -88,6 +96,8 @@ a.st .m{margin-left:auto;flex:none;background:#8e1f2b;color:#fff;font-size:13px;
 <script>
 {
   const $ = id => document.getElementById(id);
+  const jst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, '/');
+  if (jst > '2026/12/31') document.body.classList.add('over');
   let dev = '';
   try { dev = localStorage.getItem('nk_dev') || ''; if (!dev) { dev = Math.random().toString(36).slice(2, 12); localStorage.setItem('nk_dev', dev); } } catch (e) {}
   let store = '', timer = 0;
